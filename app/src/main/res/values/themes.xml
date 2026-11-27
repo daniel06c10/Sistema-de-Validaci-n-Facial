@@ -1,0 +1,20 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Tema base de la aplicación: claro y sobrio. -->
+    <style name="Base.Theme.ValidacionFacial" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/azul_principal</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorPrimaryContainer">@color/azul_suave</item>
+        <item name="colorOnPrimaryContainer">@color/azul_oscuro</item>
+        <item name="colorSecondary">@color/gris_azulado</item>
+        <item name="colorOnSecondary">@color/white</item>
+        <item name="colorSurface">@color/white</item>
+        <item name="colorOnSurface">@color/texto</item>
+        <item name="colorSurfaceVariant">@color/azul_suave</item>
+        <item name="colorOutline">@color/borde</item>
+        <item name="colorError">@color/error</item>
+        <item name="android:colorBackground">@color/fondo</item>
+        <item name="colorOnBackground">@color/texto</item>
+    </style>
+
+    <style name="Theme.ValidacionFacial" parent="Base.Theme.ValidacionFacial" />
+</resources>

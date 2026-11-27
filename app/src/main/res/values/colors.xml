@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <!-- Paleta de la app -->
+    <color name="azul_principal">#FF1F4E79</color>
+    <color name="azul_oscuro">#FF0B2540</color>
+    <color name="azul_suave">#FFD6E4F0</color>
+    <color name="gris_azulado">#FF455A64</color>
+    <color name="fondo">#FFF5F7FA</color>
+    <color name="texto">#FF1C1B1F</color>
+    <color name="texto_secundario">#FF5F6368</color>
+    <color name="borde">#FFC9D1D9</color>
+    <color name="exito">#FF2E7D32</color>
+    <color name="error">#FFB3261E</color>
+</resources>
