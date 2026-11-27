@@ -28,6 +28,12 @@ public class FormatoCsvTest {
         fila.memCapturaHeapKb = 12000;
         fila.memPanelPssKb = 180000;
         fila.nota = "";
+        // columnas de la prueba de vida, fijadas aquí para no depender de los valores por defecto
+        fila.tipoAtaque = "NINGUNO";
+        fila.desafio = "PARPADEO";
+        fila.resultadoVida = "SUPERADA";
+        fila.msDesafio = 1234f;
+        fila.reiniciosSesion = 0;
         return fila;
     }
 
@@ -46,7 +52,8 @@ public class FormatoCsvTest {
         FormatoCsv formato = new FormatoCsv(';', '.');
 
         assertEquals("2026-11-20 20:30:00;PROPIA;;Buena;0.720;0.885;0.730;0.50;ACEPTADA;"
-                        + "120.0;35.3;28.5;9120.0;0.012;250000;12000;180000;",
+                        + "120.0;35.3;28.5;9120.0;0.012;250000;12000;180000;"
+                        + ";NINGUNO;PARPADEO;SUPERADA;1234;0",
                 formato.linea(filaDeEjemplo()));
     }
 
@@ -73,7 +80,8 @@ public class FormatoCsvTest {
         FilaPrueba fila = filaDeEjemplo();
         fila.nota = "luz baja; fondo oscuro";
 
-        assertTrue(new FormatoCsv(';', '.').linea(fila).endsWith(";\"luz baja; fondo oscuro\""));
+        assertTrue(new FormatoCsv(';', '.').linea(fila)
+                .contains(";\"luz baja; fondo oscuro\";NINGUNO;"));
     }
 
     @Test
@@ -81,7 +89,8 @@ public class FormatoCsvTest {
         FilaPrueba fila = filaDeEjemplo();
         fila.nota = "dijo \"hola\"";
 
-        assertTrue(new FormatoCsv(';', '.').linea(fila).endsWith(";\"dijo \"\"hola\"\"\""));
+        assertTrue(new FormatoCsv(';', '.').linea(fila)
+                .contains(";\"dijo \"\"hola\"\"\";NINGUNO;"));
     }
 
     @Test
@@ -92,7 +101,7 @@ public class FormatoCsvTest {
         String linea = new FormatoCsv(';', '.').linea(fila);
 
         assertFalse(linea.contains("\n"));
-        assertTrue(linea.endsWith(";primera segunda"));
+        assertTrue(linea.contains(";primera segunda;NINGUNO;"));
     }
 
     @Test(expected = IllegalArgumentException.class)

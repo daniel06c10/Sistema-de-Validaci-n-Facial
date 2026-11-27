@@ -46,7 +46,7 @@ Paquete `com.example.validacionfacial`. La lógica de decisión, seguridad y reg
 | Reconocimiento | `ModeloFacial`, `RecursosFaciales` | Modelo MobileFaceNet (embedding de 192 dimensiones) y uso compartido del modelo y de los detectores en toda la app |
 | Poses | `Pose`, `ValidadorPose`, `EstabilizadorPose` | Comprueba que el rostro cumple el ángulo pedido y lo mantiene estable durante el tiempo requerido |
 | Decisión | `DecisionValidacion` | Decisión final: las tres poses frente al umbral y el resultado de la prueba de vida |
-| Prueba de vida | `DesafioLiveness`, `TipoDesafio`, `GeneradorDesafio`, `DetectorParpadeo`, `ContinuidadRostro`, `InfoLiveness` | Reto aleatorio, reglas del parpadeo, continuidad del rostro y resultado de la sesión |
+| Prueba de vida | `DesafioLiveness`, `TipoDesafio`, `DetectorParpadeo`, `ContinuidadRostro`, `InfoLiveness` | Reto aleatorio, reglas del parpadeo, continuidad del rostro y resultado de la sesión |
 | Cuenta y acceso | `CuentaLocal`, `ControlIntentos`, `Consentimiento` | Cuenta local, intentos fallidos con bloqueo temporal y consentimiento informado |
 | Seguridad y almacenamiento | `Cifrador`, `CifradorAesGcm`, `GestorClaveKeystore`, `HashContrasena`, `AlmacenPerfil`, `AlmacenPreferencias`, `FabricaAlmacen` | Cifrado de la plantilla, clave en Keystore, hash de la contraseña y almacenamiento local |
 | Modo de pruebas | `ConfiguracionApp`, `CapturaDePrueba`, `FilaPrueba`, `FormatoCsv`, `RegistroPruebas`, `MedidorMemoria` | Opciones de compilación, registro de cada intento, exportación al CSV y medición de memoria |
@@ -112,13 +112,12 @@ Las muestras son pequeñas (un solo usuario legítimo y 8 impostores), por lo qu
 
 ## Pruebas unitarias
 
-Hay 15 clases de prueba en `app/src/test/java/com/example/validacionfacial/`. Se ejecutan sin dispositivo con `gradlew test` (Windows) o `./gradlew test` (Linux y macOS).
+Hay 14 clases de prueba en `app/src/test/java/com/example/validacionfacial/`. Se ejecutan sin dispositivo con `gradlew test` (Windows) o `./gradlew test` (Linux y macOS).
 
 | Clase de prueba | Qué verifica |
 | --- | --- |
 | `DetectorParpadeoTest` | Reglas del parpadeo: descenso rápido de abierto a cerrado y duración máxima del cierre |
 | `DesafioLivenessTest` | Estado del reto de vida, límite de tiempo y resultado |
-| `GeneradorDesafioTest` | Generación de retos |
 | `ContinuidadRostroTest` | Continuidad del rostro: persistencia de 400 ms, reinicios y límite de 2 reinicios |
 | `ValidadorPoseTest` | Validación de cada pose por ángulo |
 | `EstabilizadorPoseTest` | Estabilidad de la pose durante el tiempo requerido |
